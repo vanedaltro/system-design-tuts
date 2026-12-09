@@ -1,0 +1,9 @@
+digraph {
+  graph [rankdir=LR,bgcolor="#fbf3e6",pad=.34,dpi=150,fontname="DejaVu Sans",fontcolor="#14263a",label="UMA MÁQUINA  →  VÁRIAS REGIÕES",labelloc=t,fontsize=25,nodesep=.27,ranksep=.44]
+  node [shape=box,style="rounded,filled",fillcolor="#fffdfa",color="#5174a5",fontname="DejaVu Sans",fontcolor="#14263a",fontsize=14,margin=".16,.13"]
+  edge [color="#657f9d",fontcolor="#14263a",fontname="DejaVu Sans",fontsize=12,penwidth=2]
+  c [label="Clientes"]; edge1 [label="DNS + CDN"]; lb [label="Load balancer"]; app [label="Réplicas da API"]; db [label="Primary +\nread replicas"]; cache [label="Cache"]; q [label="Queue → workers"];
+  c -> edge1 -> lb -> app;
+  app -> cache [label="Leituras comuns"]; app -> db [label="Escritas"]; app -> q [label="Trabalho assíncrono"];
+  cache -> db [style=dashed,label="Miss",constraint=false];
+}
