@@ -1,0 +1,14 @@
+digraph Inferencia {
+graph [bgcolor="#0b1629", pad=".35", rankdir=TB, labelloc=t, label="01   Da pergunta ao primeiro token", fontname="DejaVu Sans Bold", fontsize=24, fontcolor="#f7fbff", nodesep=.35, ranksep=.42]
+node [shape=box, style="rounded,filled", margin=".19,.14", fontname="DejaVu Sans Bold", fontsize=14, penwidth=1.6, fontcolor="#f7fbff", fillcolor="#192c46", color="#547496"]
+edge [color="#93afcf", penwidth=2, arrowsize=.75, fontname="DejaVu Sans", fontcolor="#c8ddf3", fontsize=11]
+a [label="Cliente\npergunta"]
+b [label="Gateway\nidentidade e limites"]
+c [label="Fila / scheduler\nordem e batch"]
+d [label="Prefill\nprocessa o prompt", fillcolor="#143b48", color="#51e3cf"]
+e [label="1º token\ntermina o TTFT", fillcolor="#3d2d17", color="#ffd27c"]
+f [label="Decode\ntokens seguintes", fillcolor="#253758", color="#a9adff"]
+{rank=same; a; b; c}
+{rank=same; d; e; f}
+a -> b -> c; c -> d; d -> e -> f
+}

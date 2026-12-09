@@ -1,0 +1,12 @@
+digraph Cache {
+graph [bgcolor="#0b1629", pad=".35", rankdir=TB, labelloc=t, label="02   O manual é igual. A pergunta mudou.", fontname="DejaVu Sans Bold", fontsize=24, fontcolor="#f7fbff", nodesep=.5, ranksep=.46]
+node [shape=box, style="rounded,filled", margin=".22,.14", fontname="DejaVu Sans Bold", fontsize=15, penwidth=1.7, fontcolor="#f7fbff", fillcolor="#192c46", color="#547496"]
+edge [color="#9bb7d9", penwidth=2, arrowsize=.75, fontname="DejaVu Sans", fontcolor="#d9e9f9", fontsize=12]
+a [label="Pedido A | Cache frio\nManual + pergunta A"]
+b [label="Calcular e guardar K/V do manual", fillcolor="#143b48", color="#51e3cf"]
+c [label="Pedido B | Cache quente\nMesmo manual + pergunta B"]
+d [label="Reusar K/V do manual\nMesmos tokens, revisão e namespace", fillcolor="#143b48", color="#51e3cf"]
+e [label="Processar só a pergunta nova\nGerar a resposta normalmente", fillcolor="#3d2d17", color="#ffd27c"]
+a -> b; c -> d; b -> d [label=" prefixo imutável "]; d -> e;
+{rank=same; a; c}
+}

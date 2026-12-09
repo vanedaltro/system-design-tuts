@@ -69,3 +69,7 @@ São estimativas didáticas, não benchmarks. Em produção, valide picos, latê
 ## 09 · Segurança em escala
 
 [Artigo, diagramas e laboratório](episodios/09-security/): autorização por reserva em Python, Go e Rust.
+
+## 10 · IA em escala
+
+[Artigo, diagramas e laboratório](episodios/10-ai-systems/): prefix cache no mini Transformer, gateway Go e benchmark Rust.
