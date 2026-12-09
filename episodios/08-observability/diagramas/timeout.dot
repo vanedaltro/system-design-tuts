@@ -1,0 +1,7 @@
+digraph G {
+graph [bgcolor="#0F172A",pad=.32,nodesep=.25,ranksep=.42,fontname="DejaVu Sans",fontsize=23,fontcolor=white,label="504 não apaga uma reserva",labelloc=t]
+node [shape=box,style="rounded,filled",fillcolor="#1E293B",fontcolor=white,color="#475569",fontname="DejaVu Sans",fontsize=15,margin=".22,.16"]
+edge [color="#94A3B8",fontcolor="#E2E8F0",fontname="DejaVu Sans",fontsize=12]
+a [label="1 · Rust envia pedido"];b [label="2 · Gateway Go encaminha"];c [label="3 · Python confirma no SQLite",fillcolor="#115E59"];d [label="4 · Resposta fica retida\nGo devolve 504",fillcolor="#9F1239"];e [label="5 · Rust tenta a mesma intenção"];f [label="6 · Backend devolve o 201 salvo\nUma reserva no banco",fillcolor="#115E59"]
+{rank=same;a;b;c}{rank=same;d;e;f}a->b->c;c->d;d->e->f
+}

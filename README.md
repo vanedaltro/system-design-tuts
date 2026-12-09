@@ -61,3 +61,7 @@ São estimativas didáticas, não benchmarks. Em produção, valide picos, latê
 ## 07 · Docker, Kubernetes e CI/CD
 
 [Artigo, diagramas e laboratório](episodios/07-deploy/): Python, Go e Rust com Compose e um roteiro de rollout e rollback no Kubernetes.
+
+## 08 · Observabilidade e confiabilidade
+
+[Artigo, diagramas e laboratório](episodios/08-observability/): 504 após commit no SQLite, com Python, Go e Rust.

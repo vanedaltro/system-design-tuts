@@ -1,0 +1,8 @@
+digraph G {
+graph [bgcolor="#0F172A",pad=.34,nodesep=.25,ranksep=.5,fontname="DejaVu Sans",fontsize=23,fontcolor=white,label="Sinais para entender o mesmo incidente",labelloc=t]
+node [shape=box,style="rounded,filled",fillcolor="#1E293B",fontcolor=white,color="#475569",fontname="DejaVu Sans",fontsize=15,margin=".22,.16"]
+edge [color="#94A3B8"]
+a [label="Cliente viu uma falha ao reservar",fillcolor="#4C1D95"]
+b [label="Métricas\nQuantos clientes falharam?"];c [label="Logs\nQual tentativa e qual status?"];d [label="Traces\nEm que etapa o tempo passou?"]
+{rank=same;b;c;d}a->{b c d}
+}
