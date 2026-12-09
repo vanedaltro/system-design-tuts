@@ -1,6 +1,6 @@
 # System Design em 5 minutos
 
-Código e exercícios da série em português.
+Código e exercícios da série em português, com exemplos em Python, Go e Rust.
 
 ## 01 · De um servidor a milhões de usuários
 
@@ -44,7 +44,7 @@ São estimativas didáticas, não benchmarks. Em produção, valide picos, latê
 
 ## 03 · Bancos de dados em 5 minutos
 
-[Artigo, diagramas e laboratório](episodios/03-databases/): corrida de reserva, índice e atraso de réplica.
+[Artigo, diagramas e laboratório](episodios/03-databases/): corrida de reserva, índice e simulações de atraso de réplica em Go e Rust.
 
 ## 04 · Eventos em 5 minutos
 
@@ -52,4 +52,4 @@ São estimativas didáticas, não benchmarks. Em produção, valide picos, latê
 
 ## 05 · APIs e gateways em 5 minutos
 
-[Artigo, diagramas e laboratório](episodios/05-apis/) com idempotência, gateway Go e IDs de 64 bits em JSON.
+[Artigo, diagramas e laboratório](episodios/05-apis/) com idempotência no backend Python, gateway Go, cliente Rust e IDs de 64 bits em JSON.
