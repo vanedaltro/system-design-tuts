@@ -1,0 +1,7 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#fff7e9", pad=.4, nodesep=.3, ranksep=.63, labelloc=t, label="DO CONTRATO AO DEPLOY", fontname="DejaVu Sans Bold", fontsize=30, fontcolor="#372921", dpi=150];
+node [shape=box, style="rounded,filled", fillcolor="#fffdfa", color="#ad7c5c", fontcolor="#372921", fontname="DejaVu Sans", fontsize=17, margin=".24,.15"];
+edge [fontname="DejaVu Sans", fontsize=12, color="#996f54", penwidth=2];
+spec [label="Contrato + testes\n200, 404 e schema"]; proceso [label="Processos locais\nmesmo smoke test"]; compose [label="Docker Compose\num computador"]; k8s [label="Kubernetes\nService + Pods"]; probes [label="Readiness: recebe tráfego?\nLiveness: precisa reiniciar?",fillcolor="#f9e1bd"];
+spec -> proceso -> compose -> k8s -> probes;
+}

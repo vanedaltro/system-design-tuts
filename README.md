@@ -37,3 +37,7 @@ O cenário padrão estima 500 RPS de leitura, 50 misses/s no cache e quatro rép
 São estimativas didáticas, não benchmarks. Em produção, valide picos, latência, capacidade dos serviços compartilhados e comportamento durante falhas.
 
 [Python](episodios/01-fundamentos/escala.py) · [Go](episodios/01-fundamentos/go/main.go) · [Rust](episodios/01-fundamentos/rust/main.rs) · [Fonte do diagrama (Graphviz)](episodios/01-fundamentos/escala.dot)
+
+## 02 · O mesmo backend em Python, Go e Rust
+
+[Artigo, diagramas e laboratório](episodios/02-backends/) com FastAPI, Huma, Axum, Docker Compose e Kubernetes.

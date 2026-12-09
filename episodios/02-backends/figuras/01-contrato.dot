@@ -1,0 +1,7 @@
+digraph G {
+graph [rankdir=LR, bgcolor="#f2f6ff", pad=.4, nodesep=.37, ranksep=.67, labelloc=t, label="O CLIENTE NÃO PRECISA SABER A LINGUAGEM", fontname="DejaVu Sans Bold", fontsize=27, fontcolor="#17294a", dpi=150];
+node [shape=box, style="rounded,filled", fillcolor=white, color="#526ea6", fontcolor="#17294a", fontname="DejaVu Sans", fontsize=17, margin=".23,.15"];
+edge [fontname="DejaVu Sans", fontsize=13, color="#516b92", penwidth=2];
+cliente [label="Cliente HTTP"]; contrato [label="Contrato\nGET /v1/seats/12", fillcolor="#d8e8fc"]; py [label="Python • FastAPI"]; go [label="Go • Huma"]; rs [label="Rust • Axum"]; json [label="200 OK\nseat_id: \"12\"\navailable: true",fillcolor="#d7eee4"];
+cliente -> contrato; contrato -> py; contrato -> go; contrato -> rs; py -> json; go -> json; rs -> json;
+}
