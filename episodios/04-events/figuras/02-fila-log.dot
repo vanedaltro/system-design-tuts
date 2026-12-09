@@ -1,0 +1,9 @@
+digraph G {
+graph [rankdir=TB,bgcolor="#fff9ef",pad=.4,nodesep=.37,ranksep=.48,labelloc=t,label="FILA DE TRABALHO OU LOG REPROCESSÁVEL?",fontname="DejaVu Sans Bold",fontsize=24,fontcolor="#32271b",dpi=135];
+node [shape=box,style="rounded,filled",fillcolor="#fffdfa",color="#a17a56",fontcolor="#32271b",fontname="DejaVu Sans",fontsize=16,margin=".21,.14"];
+edge [color="#9d7958",fontname="DejaVu Sans",fontsize=12,penwidth=1.7];
+qq [label="Fila de trabalho\nUm ingresso para emitir",fillcolor="#f7e5cb"]; w [label="Workers concorrentes\nACK depois de concluir"]; r [label="Falhou? Retry com limite\nDepois, DLQ"];
+ll [label="Log com retenção\nHistórico de reservas",fillcolor="#dce8f6",color="#6583ab"]; gg [label="Analytics e notificações\nLeem em ritmos diferentes"]; off [label="Voltar ao checkpoint\nReprocessar dentro da retenção"];
+{rank=same;qq;ll} {rank=same;w;gg} {rank=same;r;off}
+qq -> w -> r; ll -> gg -> off;
+}

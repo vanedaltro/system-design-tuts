@@ -45,3 +45,7 @@ São estimativas didáticas, não benchmarks. Em produção, valide picos, latê
 ## 03 · Bancos de dados em 5 minutos
 
 [Artigo, diagramas e laboratório](episodios/03-databases/): corrida de reserva, índice e atraso de réplica.
+
+## 04 · Eventos em 5 minutos
+
+[Artigo, diagramas e laboratórios](episodios/04-events/) sobre Kafka, Kinesis, RabbitMQ e transactional outbox.

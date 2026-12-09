@@ -1,0 +1,7 @@
+digraph G {
+graph [rankdir=TB,bgcolor="#f3f7ff",pad=.40,nodesep=.42,ranksep=.49,labelloc=t,label="A RESERVA NÃO DEPENDE DO ENVIO DO INGRESSO",fontname="DejaVu Sans Bold",fontsize=22,fontcolor="#14294e",dpi=130];
+node [shape=box,style="rounded,filled",fillcolor="#ffffff",color="#6d86bd",fontcolor="#14294e",fontname="DejaVu Sans",fontsize=16,margin=".23,.14"];
+edge [color="#647ca8",fontname="DejaVu Sans",fontsize=12,penwidth=1.7];
+api [label="API confirma a reserva"]; tx [label="Um COMMIT no banco\nReserva + evento na outbox", fillcolor="#dce9ff"]; relay [label="Relay publica e espera confirmação"]; broker [label="Fila ou log\nPode entregar de novo",fillcolor="#fcdfc7",color="#b78663"]; worker [label="Consumer\nDeduplica pelo ID do evento"]; done [label="Um efeito de negócio",fillcolor="#d6eedf",color="#64967a"];
+api -> tx -> relay -> broker -> worker -> done;
+}
