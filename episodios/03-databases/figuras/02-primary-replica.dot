@@ -1,0 +1,13 @@
+digraph G {
+  graph [rankdir=TB,bgcolor="#fff8ed",pad=.40,nodesep=.48,ranksep=.55,labelloc=t,label="O COMMIT ACONTECE ANTES DE A RÉPLICA ACOMPANHAR",fontname="DejaVu Sans Bold",fontsize=21,fontcolor="#342821",dpi=135];
+  node [shape=box,style="rounded,filled",fillcolor="#fffdfa",color="#a77f67",fontcolor="#342821",fontname="DejaVu Sans",fontsize=16,margin=".19,.13"];
+  edge [color="#977861",arrowsize=.75,penwidth=1.8,fontname="DejaVu Sans",fontsize=13,fontcolor="#342821"];
+  w [label="Confirmação da reserva"]; feed [label="Página de consulta geral"];
+  p [label="Primary\nLeitura da confirmação: reservado",fillcolor="#dfece3"];
+  r [label="Read replica assíncrona\nPode mostrar: livre",fillcolor="#f8dfca"];
+  after [label="Depois de aplicar o commit\nRéplica também mostra: reservado"];
+  {rank=same;w;feed} {rank=same;p;r}
+  w -> p [label="  escreve e lê"]; feed -> r [label="  lê"];
+  p -> r [style=dashed,constraint=false,label=" WAL pode atrasar"];
+  r -> after [label="  aplica"];
+}

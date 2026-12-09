@@ -1,0 +1,11 @@
+digraph G {
+  graph [rankdir=TB,bgcolor="#f5f7ff",pad=.43,nodesep=.44,ranksep=.52,labelloc=t,label="DUAS PESSOAS, UM ASSENTO",fontname="DejaVu Sans Bold",fontsize=26,fontcolor="#172747",dpi=135];
+  node [shape=box,style="rounded,filled",fillcolor="#ffffff",color="#6780ba",fontcolor="#172747",fontname="DejaVu Sans",fontsize=17,margin=".22,.14"];
+  edge [color="#6b7eaa",arrowsize=.75,penwidth=1.8,fontname="DejaVu Sans",fontsize=13,fontcolor="#172747"];
+  a [label="Cliente A\nvê o assento livre"]; b [label="Cliente B\nvê o assento livre"];
+  pg [label="PostgreSQL primary\nUPDATE só se ainda estiver livre",fillcolor="#dbe8ff"];
+  yes [label="Uma alteração\nReserva confirmada",fillcolor="#d9efdf",color="#57946b"];
+  no [label="Zero alterações\nAssento já ocupado",fillcolor="#f9e5d8",color="#b57c58"];
+  {rank=same; a;b} {rank=same;yes;no}
+  a -> pg; b -> pg; pg -> yes [label="  vencedor"]; pg -> no [label="  concorrente"];
+}

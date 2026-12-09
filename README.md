@@ -41,3 +41,7 @@ São estimativas didáticas, não benchmarks. Em produção, valide picos, latê
 ## 02 · O mesmo backend em Python, Go e Rust
 
 [Artigo, diagramas e laboratório](episodios/02-backends/) com FastAPI, Huma, Axum, Docker Compose e Kubernetes.
+
+## 03 · Bancos de dados em 5 minutos
+
+[Artigo, diagramas e laboratório](episodios/03-databases/): corrida de reserva, índice e atraso de réplica.
