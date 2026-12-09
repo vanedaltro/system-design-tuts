@@ -1,0 +1,80 @@
+openapi: 3.1.0
+info:
+  title: Reservas, laboratório local
+  version: 1.0.0
+servers:
+  - url: http://127.0.0.1:8100
+paths:
+  /v1/reservations:
+    post:
+      summary: Reserva um assento
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema: {type: string, minLength: 1}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [seat]
+              additionalProperties: false
+              properties:
+                seat: {type: string, example: A-12}
+      responses:
+        '201':
+          description: Reserva criada ou resposta idêntica de uma operação anterior
+          headers:
+            Location:
+              required: true
+              schema: {type: string, example: /v1/reservations/9007199254740993}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Reservation'}
+        '400': {description: Entrada inválida}
+        '409':
+          description: Chave reaproveitada com outra intenção ou assento ocupado
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [error]
+                properties:
+                  error: {type: string, enum: [idempotency_conflict, seat_taken]}
+        '429': {$ref: '#/components/responses/RateLimited'}
+        '502': {description: Falha de comunicação do gateway com o backend}
+        '504': {description: Tempo de espera pelo backend esgotado}
+  /v1/reservations/{id}:
+    get:
+      summary: Consulta a reserva pelo identificador devolvido no Location
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string, pattern: '^[0-9]+$'}
+      responses:
+        '200':
+          description: Reserva existente
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Reservation'}
+        '404': {description: Reserva não encontrada}
+        '429': {$ref: '#/components/responses/RateLimited'}
+        '502': {description: Falha de comunicação do gateway com o backend}
+        '504': {description: Tempo de espera pelo backend esgotado}
+components:
+  schemas:
+    Reservation:
+      type: object
+      required: [id, seat]
+      properties:
+        id: {type: string, pattern: '^[0-9]+$', example: '9007199254740993'}
+        seat: {type: string, example: A-12}
+  responses:
+    RateLimited:
+      description: Limite do gateway, quando habilitado
+      headers:
+        Retry-After:
+          schema: {type: integer, minimum: 1}

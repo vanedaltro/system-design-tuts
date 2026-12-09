@@ -1,0 +1,8 @@
+digraph G {
+graph [rankdir=TB,bgcolor="#f2f7ff",pad=.39,nodesep=.44,ranksep=.5,labelloc=t,label="A BORDA DECIDE COMO ENTRAR. O BACKEND DECIDE O NEGÓCIO.",fontname="DejaVu Sans Bold",fontsize=21,fontcolor="#162b4c",dpi=130];
+node [shape=box,style="rounded,filled",fillcolor="#ffffff",color="#6b87b7",fontcolor="#162b4c",fontname="DejaVu Sans",fontsize=16,margin=".22,.15"];
+edge [color="#6581ac",fontname="DejaVu Sans",fontsize=12,penwidth=1.9];
+cli [label="Web ou app\nPOST /v1/reservations"]; gw [label="API gateway\nRota • limite • timeout",fillcolor="#dceaff"]; b [label="Backend de reservas\nRegra do assento • idempotência",fillcolor="#dcefe7",color="#63987d"]; d [label="Banco\nReserva e resposta no mesmo commit"];
+cli -> gw -> b -> d; gw -> rate [label="  se não há capacidade"]; rate [label="429 + Retry-After",fillcolor="#fce3cd",color="#b8805c"];
+{rank=same; b; rate}
+}

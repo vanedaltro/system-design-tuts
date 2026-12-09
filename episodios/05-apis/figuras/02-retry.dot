@@ -1,0 +1,7 @@
+digraph G {
+graph [rankdir=TB,bgcolor="#fff8ed",pad=.39,nodesep=.45,ranksep=.48,labelloc=t,label="TIMEOUT NÃO SIGNIFICA QUE NADA ACONTECEU",fontname="DejaVu Sans Bold",fontsize=24,fontcolor="#36291e",dpi=130];
+node [shape=box,style="rounded,filled",fillcolor="#fffdfa",color="#a88062",fontcolor="#36291e",fontname="DejaVu Sans",fontsize=16,margin=".22,.15"];
+edge [color="#9b7657",fontname="DejaVu Sans",fontsize=12,penwidth=1.8];
+a [label="POST com chave A"]; b [label="Backend faz COMMIT\nO cliente não recebe a resposta",fillcolor="#fae0cc"]; c [label="Cliente repete POST\nMesma chave A, mesmo assento"]; d [label="Mesma resposta 201\nMesma reserva e Location",fillcolor="#def0e1",color="#69977b"]; e [label="Chave A, outro assento\n409 • conflito",fillcolor="#f7e8dc"];
+a -> b -> c -> d; c -> e [style=dashed]; {rank=same;d;e}
+}
