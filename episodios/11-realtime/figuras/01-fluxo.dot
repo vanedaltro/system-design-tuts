@@ -1,0 +1,9 @@
+digraph G {
+graph [bgcolor="#0b1729",pad=".38",rankdir=TB,labelloc=t,label="01   Reserva e contador ao vivo",fontname="DejaVu Sans Bold",fontsize=23,fontcolor="#f1f8ff",nodesep=".45",ranksep=".60"]
+node [shape=box,style="rounded,filled",margin=".23,.17",fontname="DejaVu Sans Bold",fontsize=14,color="#7897be",fillcolor="#192f4d",fontcolor="#f1f8ff"]
+edge [color="#82a1c6",fontcolor="#d2e2f5",fontname="DejaVu Sans",fontsize=12,penwidth=2]
+a [label="Cliente\nreserva"]; b [label="Estoque\nfonte da verdade",fillcolor="#183d41",color="#4dd9bf"]; c [label="Log por show\nIDs em ordem"]; d [label="Gateway SSE\nstream de leitura"]; e [label="Tela\nmostra o contador",fillcolor="#47331e",color="#ffd07b"];
+{rank=same; a; b; c}
+{rank=same; e; d}
+a -> b [label=" HTTP "]; b -> c ; c -> d; d -> e 
+}

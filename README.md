@@ -73,3 +73,7 @@ São estimativas didáticas, não benchmarks. Em produção, valide picos, latê
 ## 10 · IA em escala
 
 [Artigo, diagramas e laboratório](episodios/10-ai-systems/): prefix cache no mini Transformer, gateway Go e benchmark Rust.
+
+## 11 · Tempo real em 5 minutos
+
+[Artigo, diagramas e laboratório](episodios/11-realtime/): contador em tempo real com SSE, replay e snapshot em Python, Go e Rust.

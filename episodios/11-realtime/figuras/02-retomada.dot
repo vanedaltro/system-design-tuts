@@ -1,0 +1,10 @@
+digraph G {
+graph [bgcolor="#0b1729",pad=".35",rankdir=TB,labelloc=t,label="02   A conexão caiu. Como voltar?",fontname="DejaVu Sans Bold",fontsize=23,fontcolor="#f1f8ff",nodesep=".40",ranksep=".55"]
+node [shape=box,style="rounded,filled",margin=".25,.14",fontname="DejaVu Sans Bold",fontsize=14,color="#7897be",fillcolor="#192f4d",fontcolor="#f1f8ff"]
+edge [color="#82a1c6",fontcolor="#d2e2f5",fontname="DejaVu Sans",fontsize=12,penwidth=2]
+a [label="Cliente volta com um cursor\nLast-Event-ID"]
+b [label="Após 102: replay\n103–105; 106 chega ao vivo",fillcolor="#183d41",color="#4dd9bf"]
+c [label="410 → snapshot no cursor 105\n7 lugares; depois aplica 106",fillcolor="#47331e",color="#ffd07b"]
+d [label="Mesmo destino\n8 lugares no cursor 106",fillcolor="#263456",color="#a6b0ff"]
+a -> b [label=" histórico retido "]; a -> c [label=" cursor antigo: expirou "]; b -> d; c -> d;
+}
