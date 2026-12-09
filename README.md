@@ -65,3 +65,7 @@ São estimativas didáticas, não benchmarks. Em produção, valide picos, latê
 ## 08 · Observabilidade e confiabilidade
 
 [Artigo, diagramas e laboratório](episodios/08-observability/): 504 após commit no SQLite, com Python, Go e Rust.
+
+## 09 · Segurança em escala
+
+[Artigo, diagramas e laboratório](episodios/09-security/): autorização por reserva em Python, Go e Rust.

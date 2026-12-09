@@ -1,0 +1,6 @@
+digraph G {
+graph [rankdir=LR,bgcolor="#0F172A",pad=.34,nodesep=.35,ranksep=.4,fontname="DejaVu Sans",fontsize=23,fontcolor=white,label="Cada camada tem uma responsabilidade",labelloc=t]
+node [shape=box,style="rounded,filled",fillcolor="#1E293B",fontcolor=white,color="#475569",fontname="DejaVu Sans",fontsize=15,margin=".2,.15"]
+edge [color="#94A3B8"]
+a [label="Identidade\nProvedor e tokens",fillcolor="#4C1D95"];b [label="Gateway\nTLS e limites",fillcolor="#155E75"];c [label="Serviço\nVerifica ação e titular",fillcolor="#115E59"];d [label="Dados\nConsulta no escopo correto"];e [label="Operação\nAuditoria sem segredos",fillcolor="#713F12"];a->b->c->d;c->e [style=dashed]
+}

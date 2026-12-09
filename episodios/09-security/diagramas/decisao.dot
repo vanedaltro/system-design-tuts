@@ -1,0 +1,7 @@
+digraph G {
+graph [bgcolor="#0F172A",pad=.32,nodesep=.3,ranksep=.42,fontname="DejaVu Sans",fontsize=23,fontcolor=white,label="Antes de devolver uma reserva",labelloc=t]
+node [shape=box,style="rounded,filled",fillcolor="#1E293B",fontcolor=white,color="#475569",fontname="DejaVu Sans",fontsize=15,margin=".2,.14"]
+edge [color="#94A3B8",fontcolor="#E2E8F0",fontname="DejaVu Sans",fontsize=12]
+a [label="Identidade reconhecida?",fillcolor="#4C1D95"];b [label="Pode ler reservas?",fillcolor="#4C1D95"];c [label="Existe uma reserva acessível?",fillcolor="#4C1D95"];d [label="200 · Somente a reserva autorizada",fillcolor="#115E59"];e [label="401 · Autentique-se"];f [label="403 · Operação não permitida"];g [label="404 · Reserva indisponível"]
+a->b [label="sim"];b->c [label="sim"];c->d [label="sim"];a->e [label="não"];b->f [label="não"];c->g [label="não"];
+}
