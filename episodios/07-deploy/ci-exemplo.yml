@@ -1,0 +1,35 @@
+# Exemplo opt-in. Copie para .github/workflows/ para ativá-lo.
+# Este gate testa; não envia imagens a registries nem altera clusters.
+name: Episódio 07 · Contrato HTTP
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  contrato:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: episodios/07-deploy/lab
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build e start das três implementações
+        run: docker compose up -d --build
+      - name: Smoke test HTTP e OpenAPI
+        run: |
+          for _ in $(seq 1 25); do
+            if python3 smoke.py; then
+              exit 0
+            fi
+            sleep 2
+          done
+          exit 1
+      - name: Logs se falhar
+        if: failure()
+        run: docker compose logs --no-color
+      - name: Encerrar ambiente de teste
+        if: always()
+        run: docker compose down

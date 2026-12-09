@@ -57,3 +57,7 @@ São estimativas didáticas, não benchmarks. Em produção, valide picos, latê
 ## 06 · Sharding, Partitioning, Clustering e Replication
 
 [Artigo, diagramas e laboratório](episodios/06-sharding/): duas chaves de shard para o mesmo sistema de ingressos em Python, Go e Rust.
+
+## 07 · Docker, Kubernetes e CI/CD
+
+[Artigo, diagramas e laboratório](episodios/07-deploy/): Python, Go e Rust com Compose e um roteiro de rollout e rollback no Kubernetes.

@@ -1,0 +1,6 @@
+digraph G {
+graph [rankdir=LR,bgcolor="#0F172A",pad=.34,nodesep=.3,ranksep=.38,fontname="DejaVu Sans",fontsize=22,fontcolor=white,label="Do commit à versão em produção",labelloc=t]
+node [shape=box,style="rounded,filled",fillcolor="#1E293B",fontcolor=white,color="#475569",fontname="DejaVu Sans",fontsize=15,margin=".18,.15"]
+edge [color="#94A3B8"]
+a [label="Commit"];b [label="CI\nTeste o contrato",fillcolor="#155E75"];c [label="Build e registry\nImagem por digest"];d [label="Deploy\nAguarde readiness",fillcolor="#4C1D95"];e [label="Smoke test\nPelo Service",fillcolor="#115E59"]; a->b->c->d->e
+}

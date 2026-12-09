@@ -1,0 +1,7 @@
+digraph G {
+graph [bgcolor="#0F172A",pad=.36,nodesep=.3,ranksep=.44,fontname="DejaVu Sans",fontsize=22,fontcolor=white,label="Running não significa Ready",labelloc=t]
+node [shape=box,style="rounded,filled",fillcolor="#1E293B",fontcolor=white,color="#475569",fontname="DejaVu Sans",fontsize=15,margin=".19,.15"]
+edge [color="#94A3B8",fontcolor="#E2E8F0",fontname="DejaVu Sans",fontsize=12]
+a [label="Cliente no cluster"];b [label="Service\nEndereço estável",fillcolor="#4C1D95"];c [label="Pod A1\nReady",fillcolor="#115E59"];d [label="Pod A2\nReady",fillcolor="#115E59"];e [label="Pod novo\nReadiness falha",fillcolor="#9F1239"];a->b;b->c;b->d;b->e [style=dashed,arrowhead=tee,label=" não entra no tráfego"];
+{rank=same;c;d;e}
+}

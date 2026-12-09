@@ -1,0 +1,13 @@
+services:
+  python:
+    build: ./python
+    image: system-design-seats-python:local
+    ports: ["127.0.0.1:8001:8080"]
+  go:
+    build: ./go
+    image: system-design-seats-go:local
+    ports: ["127.0.0.1:8002:8080"]
+  rust:
+    build: ./rust
+    image: system-design-seats-rust:local
+    ports: ["127.0.0.1:8003:8080"]
