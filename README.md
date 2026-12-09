@@ -53,3 +53,7 @@ São estimativas didáticas, não benchmarks. Em produção, valide picos, latê
 ## 05 · APIs e gateways em 5 minutos
 
 [Artigo, diagramas e laboratório](episodios/05-apis/) com idempotência no backend Python, gateway Go, cliente Rust e IDs de 64 bits em JSON.
+
+## 06 · Sharding, Partitioning, Clustering e Replication
+
+[Artigo, diagramas e laboratório](episodios/06-sharding/): duas chaves de shard para o mesmo sistema de ingressos em Python, Go e Rust.

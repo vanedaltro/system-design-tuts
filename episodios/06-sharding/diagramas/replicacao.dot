@@ -1,0 +1,11 @@
+digraph G {
+graph [bgcolor="#0F172A",pad="0.33",ranksep="0.55",fontname="DejaVu Sans",fontsize=24,fontcolor=white,label="Sharding divide; Replication copia",labelloc=t,newrank=true]
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=16,color="#475569",fontcolor=white,fillcolor="#1E293B",margin="0.25,0.16"]
+edge [color="#94A3B8",fontcolor="#E2E8F0",fontname="DejaVu Sans",fontsize=13,arrowsize=.7]
+r [label="Router\nEscolhe o shard pela chave",fillcolor="#4C1D95"]
+p1 [label="Primary A\nAssentos do bucket A",fillcolor="#075985"]; p2 [label="Primary B\nAssentos do bucket B",fillcolor="#115E59"]
+s1 [label="Replica A\nCópia de A (pode atrasar)"]; s2 [label="Replica B\nCópia de B (pode atrasar)"]
+{rank=same;p1;p2} {rank=same;s1;s2}
+r -> p1 [label=" escrita A"]; r -> p2 [label=" escrita B"];
+p1 -> s1 [label=" replica alterações",style=dashed]; p2 -> s2 [label=" replica alterações",style=dashed];
+}

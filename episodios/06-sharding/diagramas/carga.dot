@@ -1,0 +1,11 @@
+digraph G {
+graph [bgcolor="#0F172A",pad="0.32",nodesep="0.28",ranksep="0.36",fontname="DejaVu Sans",fontsize=24,fontcolor=white,label="Mesmo tráfego, outra chave\n8.000 operações em um segundo modelado",labelloc=t]
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=16,color="#475569",fontcolor=white,fillcolor="#1E293B",margin="0.22,0.15"]
+edge [color="#64748B",arrowsize=.65]
+a [label="Por evento\nUma consulta, um shard"]
+b [label="Por evento + assento\nListar o evento consulta quatro shards"]
+{rank=same;a;b}
+a0 [label="Shard 0\n6.400",fillcolor="#9F1239"]; a1 [label="Shard 1\n534"]; a2 [label="Shard 2\n533"]; a3 [label="Shard 3\n533"];
+b0 [label="Shard 0\n1.999",fillcolor="#075985"];b1 [label="Shard 1\n2.000",fillcolor="#075985"];b2 [label="Shard 2\n2.001",fillcolor="#075985"];b3 [label="Shard 3\n2.000",fillcolor="#075985"];
+a -> {a0 a1 a2 a3}; b -> {b0 b1 b2 b3}
+}
