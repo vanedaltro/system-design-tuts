@@ -8,15 +8,32 @@ Código e exercícios da série em português.
 
 ![Caminhos de requisições com load balancer, cache, banco e filas](episodios/01-fundamentos/escala.png)
 
-O exemplo roda em Python 3, sem dependências:
+A mesma calculadora, com os mesmos parâmetros e sem dependências externas, em três linguagens. Rode da raiz do repositório com Python 3, Go ou o compilador Rust instalado:
 
 ```bash
 python3 episodios/01-fundamentos/escala.py
-python3 episodios/01-fundamentos/escala.py --usuarios 100000 --intervalo 20
+go run episodios/01-fundamentos/go/main.go
+rustc --edition=2021 episodios/01-fundamentos/rust/main.rs -o /tmp/escala-rust
+/tmp/escala-rust
+```
+
+Experimente acrescentar `--usuarios 100000 --intervalo 20` ao comando que executa a calculadora. A demanda média sobe de 500 para 5.000 RPS; com as demais hipóteses fixas, entram 500 misses/s no cálculo.
+
+O cálculo é o mesmo nas três versões:
+
+- RPS de leitura: usuários ativos ÷ segundos entre leituras.
+- Misses por segundo: RPS × (1 − hit rate).
+- Réplicas nominais: arredondar para cima RPS ÷ capacidade de uma réplica, depois somar a margem para falhas.
+- Tráfego de vídeo em Gb/s: espectadores simultâneos × Mb/s por espectador ÷ 1.000.
+
+Para comparar as três versões automaticamente (requer os três toolchains):
+
+```bash
+python3 episodios/01-fundamentos/test_paridade.py
 ```
 
 O cenário padrão estima 500 RPS de leitura, 50 misses/s no cache e quatro réplicas para tolerar uma falha. O cenário de vídeo, separado, estima 40 Gb/s.
 
 São estimativas didáticas, não benchmarks. Em produção, valide picos, latência, capacidade dos serviços compartilhados e comportamento durante falhas.
 
-[Calculadora](episodios/01-fundamentos/escala.py) · [Fonte do diagrama (Graphviz)](episodios/01-fundamentos/escala.dot)
+[Python](episodios/01-fundamentos/escala.py) · [Go](episodios/01-fundamentos/go/main.go) · [Rust](episodios/01-fundamentos/rust/main.rs) · [Fonte do diagrama (Graphviz)](episodios/01-fundamentos/escala.dot)
