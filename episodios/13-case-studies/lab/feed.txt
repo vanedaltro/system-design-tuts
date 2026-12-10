@@ -1,0 +1,21 @@
+F ana pop
+F bia pop
+F cai pop
+F ana local
+F ana local
+F bia local
+P p2 pop 10 public
+P p1 local 10 public
+P p2 pop 10 public
+P p3 pop 11 private
+P p4 local 12 public
+P p5 ana 13 private
+P p6 pop 10 public
+P p7 outsider 15 public
+Q ana 4
+Q bia 5
+Q cai 5
+Q pop 5
+Q staff 5
+Q outsider 1
+Q ana 0

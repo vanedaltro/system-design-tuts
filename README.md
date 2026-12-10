@@ -77,3 +77,11 @@ São estimativas didáticas, não benchmarks. Em produção, valide picos, latê
 ## 11 · Tempo real em 5 minutos
 
 [Artigo, diagramas e laboratório](episodios/11-realtime/): contador em tempo real com SSE, replay e snapshot em Python, Go e Rust.
+
+## 12 · Storage and Media em 5 minutos
+
+[Guia e laboratório](episodios/12-storage-media/): do upload direto ao playback de um teaser, com validação e processamento em Python, Go e Rust.
+
+## 13 · System Design na prática
+
+[Guia e laboratório](episodios/13-case-studies/): quatro casos, estimativas de capacidade e um feed com push e pull em Python, Go e Rust.
